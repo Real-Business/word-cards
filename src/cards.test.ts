@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { addCard, learned, mark, nextIndex, type Card } from './cards'
+import { addCard, learned, mark, nextIndex, refusal, type Card } from './cards'
 
 const two: Card[] = [
   { id: 'a', word: 'ջուր', translation: 'вода', known: false },
@@ -15,6 +15,14 @@ describe('cards', () => {
   it('does not add an empty word or the same word twice', () => {
     expect(addCard(two, '', 'дом', 'x')).toBe(two)
     expect(addCard(two, 'ՏՈՒՆ', 'дом', 'x')).toBe(two)
+  })
+
+  it('says why a word is refused', () => {
+    expect(refusal(two, '   ', 'дом')).toBe('emptyField')
+    expect(refusal(two, 'գիրք', '   ')).toBe('emptyField')
+    expect(refusal(two, ' ՏՈՒՆ ', 'дом')).toBe('duplicate')
+    expect(refusal(two, 'տուն', '')).toBe('emptyField')
+    expect(refusal(two, 'գիրք', 'книга')).toBeNull()
   })
 
   it('marks a card as known and counts learned words', () => {
