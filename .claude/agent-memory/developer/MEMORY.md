@@ -1,1 +1,2 @@
 - [Node web storage in tests](node-webstorage-in-tests.md) — why test workers get a Node flag; no @types/node
+- [Armenian ligature case](armenian-ligature-case.md) — case-insensitive match misses all-caps spellings of և words

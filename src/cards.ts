@@ -1,12 +1,19 @@
 // Pure logic of the app: no React, no browser. Easy to test.
 export type Card = { id: string; word: string; translation: string; known: boolean }
 
+export type Refusal = 'emptyField' | 'duplicate'
+
+// Why the word cannot be added, or null if it can.
+export function refusal(cards: Card[], word: string, translation: string): Refusal | null {
+  const w = word.trim().toLowerCase()
+  if (!w || !translation.trim()) return 'emptyField'
+  if (cards.some((c) => c.word.toLowerCase() === w)) return 'duplicate'
+  return null
+}
+
 export function addCard(cards: Card[], word: string, translation: string, id: string): Card[] {
-  const w = word.trim()
-  const t = translation.trim()
-  if (!w || !t) return cards
-  if (cards.some((c) => c.word.toLowerCase() === w.toLowerCase())) return cards
-  return [...cards, { id, word: w, translation: t, known: false }]
+  if (refusal(cards, word, translation)) return cards
+  return [...cards, { id, word: word.trim(), translation: translation.trim(), known: false }]
 }
 
 export function mark(cards: Card[], id: string, known: boolean): Card[] {
