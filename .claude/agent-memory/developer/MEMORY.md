@@ -1,0 +1,1 @@
+- [Node web storage in tests](node-webstorage-in-tests.md) — why test workers get a Node flag; no @types/node

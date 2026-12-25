@@ -1,0 +1,1 @@
+- [Commit identity](commit-identity.md) — commits use the GitHub login and noreply email, never the real email

@@ -1,0 +1,1 @@
+- [Windows setup notes](windows-setup-notes.md) — Node 26 breaks npm test, port 5173 conflict, git identity unset

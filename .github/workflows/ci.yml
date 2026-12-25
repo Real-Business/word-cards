@@ -1,0 +1,24 @@
+# CI: checks every pull request and every push to main.
+# A red X here blocks the merge (with the ruleset from lesson 3).
+name: ci
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read          # least privilege: this job only reads the code
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version: lts/*
+          cache: npm
+      - run: npm ci                     # installs exactly what package-lock.json says
+      - run: npx tsc --noEmit           # type check
+      - run: npx vitest run             # tests
+      - run: npm run build              # the app builds
+      - run: npm audit --audit-level=high   # known vulnerable packages
